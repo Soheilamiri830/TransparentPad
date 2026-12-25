@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Translucent outer keycap frame -->
+    <path
+        android:fillColor="#3322D3EE"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3"
+        android:pathData="M26,32h56c4.4,0 8,3.6 8,8v28c0,4.4 -3.6,8 -8,8h-56c-4.4,0 -8,-3.6 -8,-8v-28c0,-4.4 3.6,-8 8,-8z" />
+    <!-- Top keycaps (W A S D inspired) -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M49,39h10v9h-10z" />
+    <path
+        android:fillColor="#99F1F5F9"
+        android:pathData="M35,51h10v9h-10zM49,51h10v9h-10zM63,51h10v9h-10z" />
+    <!-- Mouse dot accent -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M78,43m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    <!-- Spacebar -->
+    <path
+        android:fillColor="#6622D3EE"
+        android:pathData="M38,65h32v4h-32z" />
+</vector>

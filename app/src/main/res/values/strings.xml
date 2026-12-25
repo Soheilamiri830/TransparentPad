@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">کیبورد شفاف</string>
+    <string name="app_subtitle">کنترلر شناور کیبورد و موس برای VNC و ریموت</string>
+    <string name="ime_name">کیبورد شفاف (VNC / Gaming)</string>
+    <string name="ime_subtype_label">انگلیسی / کلیدهای خام VNC</string>
+    <string name="accessibility_service_label">سرویس موس کیبورد شفاف</string>
+    <string name="accessibility_service_description">این سرویس صرفاً برای ارسال کلیک چپ، کلیک راست، درگ و اسکرول کلیدهای موس روی برنامه‌هایی مثل VNC Viewer استفاده می‌شود و هیچ متن یا اطلاعاتی از صفحه نمی‌خواند.</string>
+    <string name="notif_channel_name">سرویس کیبورد شفاف</string>
+    <string name="notif_channel_desc">اعلان فعال بودن کلیدهای شناور کیبورد و موس روی صفحه</string>
+</resources>
