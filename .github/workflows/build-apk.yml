@@ -1,0 +1,58 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/TransparentPad-v1.0.0.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TransparentPad-APK
+          path: dist/TransparentPad-v1.0.0.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: کیبورد شفاف v1.0.0
+          body: |
+            نسخه نصب‌پذیر اپلیکیشن **کیبورد شفاف (TransparentPad)** برای اندروید ۸.۰ به بالا.
+
+            ### امکانات کلیدی
+            - **کیبورد و موس شناور شفاف** روی برنامه‌هایی مثل **VNC Viewer، bVNC، RDP و Moonlight** بدون مسدود کردن لمس‌های خارج از کلیدها
+            - **پشتیبانی واقعی از نگه داشتن کلید (Hold)** مثل نگه داشتن `W` برای حرکت رو به جلو، همراه با **چندلمسی همزمان (Multi-touch)** و حالت **تکرار خودکار** و **قفلی (Toggle)**
+            - **کلیدهای موس و تاچ‌پد مجازی**: کلیک چپ، کلیک راست (حالت دو انگشتی برای RealVNC / نگه داشتن طولانی برای bVNC و RDP / سه‌انگشتی)، کلیک وسط، دبل‌کلیک، درگ‌لاک، اسکرول بالا/پایین/چپ/راست و نشانه‌گر (Crosshair)
+            - **تشخیص هوشمند کیبورد و موس**: تشخیص سخت‌افزاری کیبورد/موس/گیم‌پد فیزیکی (USB/OTG/Bluetooth) با قابلیت مخفی‌سازی خودکار کلیدهای روی صفحه + تشخیص آمادگی اتصال IME و سرویس دسترس‌پذیری + صفحه تست زنده ورودی‌ها
+            - **شخصی‌سازی کامل زنده (Edit Mode)**: جابجایی، تغییر اندازه، شفافیت، شکل، رنگ، افزودن/حذف کلید، ماکرو و ترکیب کلید (`Ctrl+C`، `Alt+Tab` و...) + پروفایل‌های آماده و خروجی/ورودی JSON
+          files: dist/TransparentPad-v1.0.0.apk
